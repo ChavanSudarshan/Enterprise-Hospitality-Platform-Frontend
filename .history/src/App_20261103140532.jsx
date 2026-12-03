@@ -1,0 +1,95 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Login from "./pages/Login";
+import Dashboard from "./pages/admin/Dashboard";
+import Rooms from "./pages/admin/Rooms";
+import Customers from "./pages/admin/Customers";
+import FoodItems from "./pages/admin/FoodItems";
+import Users from "./pages/admin/Users";
+import Bookings from "./pages/admin/Bookings";
+import AdminLayout from "./layouts/AdminLayout";
+import CustomerDashboard from "./pages/customer/Dashboard";
+import CustomerLayout from "./layouts/CustomerLayout";
+import CustomerRooms from "./pages/customer/Rooms";
+
+function App() {
+    return (
+        <BrowserRouter>
+
+            <Routes>
+
+                <Route
+    path="/admin"
+    element={
+        <AdminLayout>
+            <Dashboard />
+        </AdminLayout>
+    }
+/>
+
+<Route
+    path="/admin/rooms"
+    element={
+        <AdminLayout>
+            <Rooms />
+        </AdminLayout>
+    }
+/>
+
+<Route
+    path="/admin/customers"
+    element={
+        <AdminLayout>
+            <Customers />
+        </AdminLayout>
+    }
+/>
+
+<Route
+    path="/admin/food-items"
+    element={
+        <AdminLayout>
+            <FoodItems />
+        </AdminLayout>
+    }
+/>
+
+<Route
+    path="/admin/users"
+    element={
+        <AdminLayout>
+            <Users />
+        </AdminLayout>
+    }
+/>
+<Route
+    path="/customer"
+    element={
+        <CustomerLayout>
+            <CustomerDashboard />
+        </CustomerLayout>
+    }
+/>
+<Route
+    path="/admin/bookings"
+    element={
+        <AdminLayout>
+            <Bookings />
+        </AdminLayout>
+    }
+/>
+<Route
+    path="/customer/rooms"
+    element={
+        <CustomerLayout>
+            <CustomerRooms />
+        </CustomerLayout>
+    }
+/>
+<Route path="/login" element={<Login />} />
+            </Routes>
+
+        </BrowserRouter>
+    );
+}
+
+export default App;
